@@ -1,3 +1,4 @@
+import { termPath } from '../shared/term-aliases';
 import { termGuides, termTitle, termSchema } from '../shared/term-seo';
 import { Feedback, useFeedback } from '../components/Feedback';
 import { useInitialData } from '../server/initial-data';
@@ -259,7 +260,7 @@ export function TermDetail({ slug }: TermDetailProps) {
                   {term.related_terms.map(relatedTerm => (
                     <button
                       key={relatedTerm.id}
-                      onClick={() => window.location.href = `/term/${relatedTerm.slug}`}
+                      onClick={() => window.location.href = termPath(relatedTerm.slug)}
                       className="block w-full text-left p-2 hover:bg-neutral-50 rounded-lg transition-colors"
                     >
                       <div className="font-medium text-sm">{relatedTerm.title}</div>

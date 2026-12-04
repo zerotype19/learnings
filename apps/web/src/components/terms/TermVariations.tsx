@@ -1,3 +1,4 @@
+import { canonicalTerms, termPath } from '../../shared/term-aliases';
 import { useInitialData } from '../../server/initial-data';
 import React, { useState, useEffect } from 'react';
 import { getApiUrl } from '../../utils/getApiUrl';
@@ -42,9 +43,7 @@ export function TermVariations({ currentSlug, baseTerm }: TermVariationsProps) {
       
       if (data.success && data.variations) {
         // Filter out the current variation to avoid showing it twice
-        const otherVariations = data.variations.filter(
-          (variation: TermVariation) => variation.slug !== currentSlug
-        );
+        const otherVariations = canonicalTerms<TermVariation>(data.variations, currentSlug);
         setVariations(otherVariations);
       } else {
         setError('Failed to load variations');
@@ -59,7 +58,7 @@ export function TermVariations({ currentSlug, baseTerm }: TermVariationsProps) {
 
   const handleVariationClick = (variationSlug: string) => {
     // Navigate to the variation
-    window.location.href = `/term/${variationSlug}`;
+    window.location.href = termPath(variationSlug);
   };
 
   if (loading) {
@@ -96,7 +95,7 @@ export function TermVariations({ currentSlug, baseTerm }: TermVariationsProps) {
           <a
             key={variation.id}
             className="block bg-white rounded-xl p-4 border border-slate-200 hover:border-slate-300 transition-colors cursor-pointer group"
-            href={`/term/${encodeURIComponent(variation.slug)}`}
+            href={termPath(variation.slug)}
           >
             <div className="flex items-start justify-between">
               <div className="min-w-0 flex-1">
