@@ -36,3 +36,11 @@ Deploy a branch preview first with `wrangler pages deploy apps/web/dist --projec
 ## Remaining measurement and editorial work
 
 Search Console needs to collect data. Submit https://learnings.org/sitemap.xml after production verification, inspect key URLs and use the indexing report when available. Technical crawlability is not a promise of rankings or that every published entry deserves indexing. The dictionary includes repeated titles, generic generated definitions, and near-duplicate variations. Content consolidation/enrichment needs editorial judgment; this rollout does not fabricate examples or bulk-delete existing entries. Build a priority list from actual search impressions and indexing outcomes when available. Core Web Vitals field data is also not yet available in the new property.
+
+## December 4 content and duplicate cleanup
+
+Deep dive now has one public destination, `/term/deep-dive-v11`. The near-identical `/term/deep-dive` redirects there permanently, including trailing-slash requests, while preserving query parameters. The source API records remain intact. The alias map is shared by routing and catalog generation; the build validates the complete source inventory before removing aliases and rejects missing or chained destinations. Dictionary/search/sitemap list canonical records, and related/variation links resolve to canonical slugs without self-links.
+
+Added sourced explanatory guides for deep dive, seamless, and ABM (account-based marketing). Existing guide dates and copy remain unchanged. These guides preserve the original satirical definitions and add meanings, original illustrative examples, distinctions, plain wording, sources, and related concepts.
+
+Release through the existing Git-connected Cloudflare Pages preview and production builds. Run `pnpm build:web` and `pnpm test:seo`; check preview desktop/mobile, then production response HTML, redirects, catalog, sitemap and crawler representations. No API deployment or database mutation is required.

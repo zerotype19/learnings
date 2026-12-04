@@ -1,3 +1,4 @@
+import { canonicalTermSlug, canonicalTerms } from '../shared/term-aliases';
 import { termGuides, termTitle, termSchema } from '../shared/term-seo';
 import React from 'react';
 import { renderToReadableStream } from 'react-dom/server.browser';
@@ -60,6 +61,11 @@ function validTerm(term: any) {
 export async function renderPage(request: Request, env: Env) {
   const url = new URL(request.url);
   if (/^\/default\.asp$/i.test(url.pathname)) return Response.redirect('https://learnings.org/', 301);
+  const aliasMatch = url.pathname.match(/^\/term\/([a-zA-Z0-9_-]+)\/?$/);
+  if (aliasMatch && canonicalTermSlug(aliasMatch[1]) !== aliasMatch[1]) {
+    if (!['GET', 'HEAD'].includes(request.method)) return new Response('Method not allowed', { status: 405, headers: { Allow: 'GET, HEAD' } });
+    return Response.redirect(new URL('/term/' + canonicalTermSlug(aliasMatch[1]) + url.search, url).href, 301);
+  }
   const match = url.pathname.match(/^\/term\/([a-zA-Z0-9_-]+)$/);
   if (url.pathname.startsWith('/assets/') || /\.(?:png|jpg|jpeg|webp|gif|svg|ico|css|js|json|txt|woff2?)$/.test(url.pathname)) return env.ASSETS.fetch(request);
   if (/^\/(?:search|admin07932|confirm|linkedin|suggest)(?:\/|$)/.test(url.pathname)) {
@@ -119,8 +125,8 @@ export async function renderPage(request: Request, env: Env) {
           related.success !== true || !Array.isArray(related.related) || !related.related.every(validTerm) ||
           variations.success !== true || !Array.isArray(variations.variations) || !variations.variations.every(validTerm)) throw new SourceError(503);
       initial.term = term.item;
-      initial.related = related.related;
-      initial.variations = variations.variations.filter((t: any) => t.slug !== slug);
+      initial.related = canonicalTerms(related.related, slug);
+      initial.variations = canonicalTerms(variations.variations, slug);
       title = termTitle(term.item.title, slug);
       description = getShortDescription(termGuides[slug]?.meaning || term.item.definition, 28);
       structured = termSchema(term.item);

@@ -15,6 +15,20 @@ const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => unescape(m[1])
 assert.equal(new Set(urls).size, urls.length);
 assert.equal(urls.filter(p => p.startsWith('/term/')).length, catalog.terms.length);
 assert.ok(!urls.some(p => p.startsWith('/wall/')));
+const aliases = JSON.parse(await fs.readFile(new URL('../apps/web/src/content/term-aliases.json', import.meta.url)));
+for (const [alias, target] of Object.entries(aliases)) {
+  assert.ok(!catalog.terms.some(t => t.slug === alias));
+  assert.ok(catalog.terms.some(t => t.slug === target));
+  assert.ok(!urls.includes('/term/' + alias));
+  assert.ok(urls.includes('/term/' + target));
+  for (const method of ['GET', 'HEAD']) for (const suffix of ['', '/', '?ref=old', '/?ref=old']) {
+    const r = await request('/term/' + alias + suffix, method);
+    assert.equal(r.status, 301);
+    assert.equal(r.headers.get('location'), 'https://learnings.org/term/' + target + (suffix.includes('?') ? '?ref=old' : ''));
+    assert.equal(await r.text(), '');
+  }
+  assert.equal((await request('/term/' + alias, 'POST')).status, 405);
+}
 const discovered = new Set();
 for (const path of urls.filter(p => p.startsWith('/terms') && !p.startsWith('/terms-of-service'))) {
   const r = await request(path); assert.equal(r.status, 200, path);

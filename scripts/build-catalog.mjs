@@ -2,6 +2,7 @@
 // Fail the deployment rather than silently publish a partial dictionary/sitemap.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 const guides = JSON.parse(await readFile(new URL('../apps/web/src/content/term-guides.json', import.meta.url), 'utf8'));
+const aliases = JSON.parse(await readFile(new URL('../apps/web/src/content/term-aliases.json', import.meta.url), 'utf8'));
 const api = 'https://api.learnings.org';
 async function read(path) {
   const r = await fetch(api + path, { signal: AbortSignal.timeout(20000), redirect: 'error' });
@@ -31,7 +32,11 @@ do {
 } while (cursor);
 }
 if (!terms.length || terms.length !== expected) throw new Error(`Incomplete catalog: ${terms.length} of ${expected}; check duplicate titles or concurrent content changes`);
+for (const [alias, target] of Object.entries(aliases)) {
+  if (!seen.has(alias) || !seen.has(target) || Object.hasOwn(aliases, target)) throw new Error(`Invalid term alias: ${alias} -> ${target}`);
+}
+const canonicalTerms = terms.filter(term => !Object.hasOwn(aliases, term.slug));
 const output = new URL('../apps/web/public/catalog.json', import.meta.url);
 await mkdir(new URL('.', output), { recursive: true });
-await writeFile(output, JSON.stringify({ generatedAt: new Date().toISOString(), terms }));
-console.log(`Validated catalog: ${terms.length} published terms.`);
+await writeFile(output, JSON.stringify({ generatedAt: new Date().toISOString(), terms: canonicalTerms }));
+console.log(`Validated catalog: ${canonicalTerms.length} canonical terms from ${terms.length} source records.`);

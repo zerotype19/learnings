@@ -1,3 +1,4 @@
+import { termPath } from '../../shared/term-aliases';
 import { useInitialData } from '../../server/initial-data';
 import React, { useState, useEffect, useCallback } from 'react';
 import { homeFeed, trackEvent } from '../../lib/api';
@@ -228,7 +229,7 @@ function TermFeedCard({ item, onClick }: FeedCardProps) {
             <span className="text-xs text-slate-500">{formatDate(item.ts)}</span>
           </div>
           <h3 className="text-xl font-semibold tracking-tight group-hover:text-brand transition-colors mb-3">
-            <a href={`/term/${encodeURIComponent(term.slug)}`} onClick={e => e.stopPropagation()}>{term.title}</a>
+            <a href={termPath(term.slug)} onClick={e => e.stopPropagation()}>{term.title}</a>
           </h3>
           <p className="text-slate-600 text-sm leading-relaxed mb-4">
             {term.summary || getShortDescription(term.definition, 8) || 'No description available'}

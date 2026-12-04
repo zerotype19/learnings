@@ -265,5 +265,62 @@
         "url": "https://dictionaryblog.cambridge.org/2018/01/10/keep-me-in-the-loop-words-and-phrases-related-to-knowledge/"
       }
     ]
+  },
+  "deep-dive-v11": {
+    "updated": "2026-12-04",
+    "meaning": "A deep dive is a close investigation of a subject. At work, it means examining the evidence behind a question rather than stopping at a summary.",
+    "context": "Use a deep dive when a decision needs more detail: why customers abandon a form, where a project is delayed, or what caused an error. Define the question, choose the evidence, and agree on the output. A long meeting alone does not make an investigation thorough.",
+    "example": "Illustrative example: “Let’s do a deep dive into failed registrations.” The team reviews error logs and the affected screens, identifies a broken validation rule, and assigns a fix. The useful result is the finding and next action, not the number of slides.",
+    "distinction": "An overview covers the main points. A deep dive explores a narrower question in detail. To drill down usually means moving from a broad view into more specific information; that can be one step within a deep dive.",
+    "plainPhrase": "“Investigate this in detail,” or, more specifically, “Find out why registrations are failing and recommend a fix.”",
+    "related": [
+      "drill-down",
+      "action-item",
+      "deliverable"
+    ],
+    "sources": [
+      {
+        "title": "Cambridge Dictionary: deep dive",
+        "url": "https://dictionary.cambridge.org/dictionary/english/deep-dive"
+      }
+    ]
+  },
+  "seamless": {
+    "updated": "2026-12-04",
+    "meaning": "Seamless means smooth and continuous, without a noticeable interruption between steps. In business, it often describes a transition or customer experience that feels easy to the person using it.",
+    "context": "The literal meaning is without seams; workplace usage applies that idea to connected stages of a process. “Seamless onboarding” might mean a new employee can finish setup without re-entering information or chasing access. Specify whose experience you mean and which interruptions have actually been removed.",
+    "example": "Illustrative example: A customer starts a support request in chat and continues by phone. If the agent already has the conversation and order details, the handoff can feel seamless. If the customer must explain everything again, the promise has not been met.",
+    "distinction": "Seamless describes continuity. Automated describes work performed by a system; an automated process can still be confusing. Seamless integration specifically concerns connected systems or services. A seamless experience does not mean the work behind it required no effort.",
+    "plainPhrase": "Use the concrete outcome: “Customers can switch from chat to phone without repeating their issue,” rather than simply “a seamless experience.”",
+    "related": [
+      "seamless-integration",
+      "frictionless",
+      "customer-intimacy"
+    ],
+    "sources": [
+      {
+        "title": "Cambridge Dictionary: seamless",
+        "url": "https://dictionary.cambridge.org/dictionary/english/seamless"
+      }
+    ]
+  },
+  "abm-account-based-marketing": {
+    "updated": "2026-12-04",
+    "meaning": "Account-based marketing (ABM) is a business-to-business strategy in which sales and marketing coordinate their work around selected customer accounts, tailoring outreach to the people and needs within each organization.",
+    "context": "An account is an organization you want to win or grow, not just one email address. Teams agree which accounts fit their offering, learn who influences the purchase, and coordinate relevant content and conversations. ABM can support new sales and existing relationships. It requires a shared account plan, not merely a personalized greeting.",
+    "example": "Illustrative example: A software vendor selects a manufacturer as a target account. Marketing prepares a workflow demonstration for operations, while sales arranges a discussion of implementation with IT. Both teams use the same account plan and track whether the buying group moves toward an agreed next step.",
+    "distinction": "Broad lead generation attracts individual prospects across a wider audience. ABM starts with selected accounts and coordinates engagement within them; the approaches can coexist. Buying an ABM platform does not establish the strategy. A campaign aimed at every company in an industry is not automatically account-based.",
+    "plainPhrase": "“Sales and marketing will work together to reach the right people at these selected companies.”",
+    "related": [
+      "customer-intimacy",
+      "value-proposition",
+      "synergy"
+    ],
+    "sources": [
+      {
+        "title": "Salesforce: What is account-based marketing?",
+        "url": "https://www.salesforce.com/marketing/account-based-marketing-guide/"
+      }
+    ]
   }
 }

@@ -1,3 +1,4 @@
+import { canonicalTerms, termPath } from '../../shared/term-aliases';
 import { useInitialData } from '../../server/initial-data';
 import React, { useState, useEffect } from 'react';
 import { getApiUrl } from '../../utils/getApiUrl';
@@ -39,7 +40,7 @@ export function RelatedTerms({ currentSlug }: RelatedTermsProps) {
       const data = await response.json();
       
       if (data.success && data.related) {
-        setRelatedTerms(data.related);
+        setRelatedTerms(canonicalTerms<RelatedTerm>(data.related, currentSlug));
       } else {
         setError('Failed to load related terms');
       }
@@ -52,7 +53,7 @@ export function RelatedTerms({ currentSlug }: RelatedTermsProps) {
   };
 
   const handleTermClick = (slug: string) => {
-    window.location.href = `/term/${slug}`;
+    window.location.href = termPath(slug);
   };
 
   if (loading) {
@@ -86,7 +87,7 @@ export function RelatedTerms({ currentSlug }: RelatedTermsProps) {
         {relatedTerms.map((term) => (
           <a
             key={term.id}
-            href={`/term/${encodeURIComponent(term.slug)}`}
+            href={termPath(term.slug)}
             className="block w-full text-left bg-white rounded-xl p-4 border border-slate-200 hover:border-slate-300 hover:shadow-sm transition-all duration-200 group"
           >
             <div className="flex items-start justify-between">
